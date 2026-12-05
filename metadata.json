@@ -1,0 +1,6 @@
+{
+  "name": "Hon. Mary Kilena | MCA & Foundation",
+  "description": "Official political portal and charitable foundation website for Hon. Mary Kilena, Member of County Assembly (MCA).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
