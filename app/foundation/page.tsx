@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import { FoundationView } from '@/components/FoundationView';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'The Mary Kilena Foundation | Hon. Mary Kilena (MCA)',
-  description:
-    'Community development trust founded by Hon. Mary Kilena supporting education bursaries, healthcare outreach, and socio-economic empowerment.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: 'Mary Kilena Foundation | Community Trust',
+    description:
+      'Discover the Mary Kilena Foundation Trust supporting education bursaries, community healthcare outreach, and women and youth empowerment.',
+    path: '/foundation',
+  });
+}
 
 export default function FoundationPage() {
   return <FoundationView />;

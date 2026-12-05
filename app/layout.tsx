@@ -5,6 +5,7 @@ import { PhotoStoreProvider } from '@/lib/photo-store';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { PhotoManagerDrawer } from '@/components/PhotoManagerDrawer';
+import { buildPageMetadata, buildStructuredDataJson } from '@/lib/seo';
 
 const workSans = Work_Sans({
   subsets: ['latin'],
@@ -20,35 +21,27 @@ const oswald = Oswald({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Hon. Mary Kilena | MCA & Foundation',
-  description:
-    'Official political portal and charitable foundation website for Hon. Mary Kilena Risie, Member of County Assembly (MCA).',
-  openGraph: {
-    title: 'Hon. Mary Kilena | MCA & Foundation',
-    description:
-      'Official political portal and charitable foundation website for Hon. Mary Kilena Risie, Member of County Assembly (MCA).',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hon. Mary Kilena | MCA & Foundation',
-    description:
-      'Official political portal and charitable foundation website for Hon. Mary Kilena Risie, Member of County Assembly (MCA).',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({ path: '/' });
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const structuredDataJson = await buildStructuredDataJson();
+
   return (
     <html lang="en" className={`${workSans.variable} ${oswald.variable}`}>
       <body
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-white text-[#74757f] font-sans font-light antialiased"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+        />
         <PhotoStoreProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>

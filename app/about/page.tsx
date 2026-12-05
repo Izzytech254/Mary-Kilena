@@ -5,12 +5,16 @@ import { ACCOMPLISHMENTS_TIMELINE, SITE_PROFILE } from '@/lib/site-data';
 import { BreadcrumbBanner } from '@/components/BreadcrumbBanner';
 import { UploadableMediaFrame } from '@/components/UploadableMediaFrame';
 import { SectionReveal } from '@/components/SectionReveal';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About Me | Hon. Mary Kilena (MCA)',
-  description:
-    'Biography, County Assembly mandate, and accomplishments timeline of Hon. Mary Kilena, Member of County Assembly (MCA).',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    title: 'About Hon. Mary Kilena | MCA & Public Service',
+    description:
+      'Read the biography, County Assembly mandate, and public service accomplishments timeline of Hon. Mary Kilena Risie, Member of County Assembly.',
+    path: '/about',
+  });
+}
 
 export default function AboutPage() {
   return (
